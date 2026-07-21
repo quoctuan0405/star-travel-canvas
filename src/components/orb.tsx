@@ -1,5 +1,13 @@
-import { Mesh, Program, Renderer, Triangle, Vec3 } from 'ogl';
-import { createEffect, onCleanup } from 'solid-js';
+import {
+  type Geometry,
+  Mesh,
+  type OGLRenderingContext,
+  Program,
+  Renderer,
+  Triangle,
+  Vec3,
+} from "ogl";
+import { createEffect, onCleanup } from "solid-js";
 
 interface OrbProps {
   hue?: number;
@@ -188,34 +196,45 @@ export default function Orb(props: OrbProps) {
     }
   `;
 
-  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false });
-  const gl = renderer.gl;
-  gl.clearColor(0, 0, 0, 0);
+  let renderer: Renderer;
+  let gl: OGLRenderingContext;
+  let program: Program;
+  let mesh: Mesh<Geometry, Program>;
 
-  const geometry = new Triangle(gl);
-  const program = new Program(gl, {
-    vertex: vert,
-    fragment: frag,
-    uniforms: {
-      iTime: { value: 0 },
-      iResolution: {
-        value: new Vec3(
-          gl.canvas.width,
-          gl.canvas.height,
-          gl.canvas.width / gl.canvas.height,
-        ),
-      },
-      hue: { value: props.hue },
-      hover: { value: 0 },
-      rot: { value: 0 },
-      hoverIntensity: { value: props.hoverIntensity },
-      backgroundColor: {
-        value: hexToVec3(props.backgroundColor ?? '#000000'),
-      },
-    },
+  createEffect(() => {
+    try {
+      renderer = new Renderer({ alpha: true, premultipliedAlpha: false });
+      gl = renderer.gl;
+      gl.clearColor(0, 0, 0, 0);
+
+      const geometry = new Triangle(gl);
+      program = new Program(gl, {
+        vertex: vert,
+        fragment: frag,
+        uniforms: {
+          iTime: { value: 0 },
+          iResolution: {
+            value: new Vec3(
+              gl.canvas.width,
+              gl.canvas.height,
+              gl.canvas.width / gl.canvas.height,
+            ),
+          },
+          hue: { value: props.hue },
+          hover: { value: 0 },
+          rot: { value: 0 },
+          hoverIntensity: { value: props.hoverIntensity },
+          backgroundColor: {
+            value: hexToVec3(props.backgroundColor ?? "#000000"),
+          },
+        },
+      });
+
+      mesh = new Mesh(gl, { geometry, program });
+    } catch (e) {
+      console.log(e);
+    }
   });
-
-  const mesh = new Mesh(gl, { geometry, program });
 
   function resize() {
     if (!container) return;
@@ -223,8 +242,8 @@ export default function Orb(props: OrbProps) {
     const width = container.clientWidth;
     const height = container.clientHeight;
     renderer.setSize(width * dpr, height * dpr);
-    gl.canvas.style.width = width + 'px';
-    gl.canvas.style.height = height + 'px';
+    gl.canvas.style.width = `${width}px`;
+    gl.canvas.style.height = `${height}px`;
     program.uniforms.iResolution.value.set(
       gl.canvas.width,
       gl.canvas.height,
@@ -279,7 +298,7 @@ export default function Orb(props: OrbProps) {
     }
     program.uniforms.rot.value = currentRot;
     program.uniforms.backgroundColor.value = hexToVec3(
-      props.backgroundColor ?? '#000000',
+      props.backgroundColor ?? "#000000",
     );
 
     renderer.render({ scene: mesh });
@@ -290,18 +309,19 @@ export default function Orb(props: OrbProps) {
 
     onCleanup(() => {
       container.removeChild(gl.canvas);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
     });
   });
 
   createEffect(() => {
+    if (!container || !program || !mesh) return;
     if (props.isPause) return;
 
-    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener("resize", resize, { passive: true });
     resize();
 
-    container.addEventListener('mousemove', handleMouseMove, { passive: true });
-    container.addEventListener('mouseleave', handleMouseLeave, {
+    container.addEventListener("mousemove", handleMouseMove, { passive: true });
+    container.addEventListener("mouseleave", handleMouseLeave, {
       passive: true,
     });
 
@@ -309,9 +329,9 @@ export default function Orb(props: OrbProps) {
 
     onCleanup(() => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
-      container.removeEventListener('mousemove', handleMouseMove);
-      container.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener("resize", resize);
+      container.removeEventListener("mousemove", handleMouseMove);
+      container.removeEventListener("mouseleave", handleMouseLeave);
     });
   });
 
@@ -344,7 +364,7 @@ function hslToRgb(h: number, s: number, l: number) {
 }
 
 function hexToVec3(color: string) {
-  if (color.startsWith('#')) {
+  if (color.startsWith("#")) {
     const r = parseInt(color.slice(1, 3), 16) / 255;
     const g = parseInt(color.slice(3, 5), 16) / 255;
     const b = parseInt(color.slice(5, 7), 16) / 255;

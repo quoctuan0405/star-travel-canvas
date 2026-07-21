@@ -1,5 +1,5 @@
-import { LogOut, Settings, SquareDashedText } from "lucide-solid";
-import { Show, type VoidComponent } from "solid-js";
+import { LogOut, Settings, SquareDashedText } from 'lucide-solid';
+import { Show, type VoidComponent } from 'solid-js';
 import {
   baseVelocity,
   fadeInSpeed,
@@ -16,10 +16,10 @@ import {
   starCount,
   teleportAcceleration,
   teleportRotateSpeed,
-} from "./App";
-import { Card } from "./components/card";
-import { IconButton } from "./components/icon-button";
-import { PropertyControl } from "./components/property-control";
+} from './App';
+import { Card } from './components/card';
+import { IconButton } from './components/icon-button';
+import { PropertyControl } from './components/property-control';
 
 type Props = {
   isShowLogoutButton?: boolean;
@@ -60,7 +60,7 @@ export const SettingsPanel: VoidComponent<Props> = (props) => {
                 class="toggle toggle-xl"
                 onInput={(e) => {
                   setTravelMode(
-                    e.currentTarget.checked ? "teleport" : "normal",
+                    e.currentTarget.checked ? 'teleport' : 'normal',
                   );
                 }}
               />

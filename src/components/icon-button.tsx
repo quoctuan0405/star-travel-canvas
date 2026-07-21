@@ -1,15 +1,15 @@
-import cn from "cnfast";
-import { type Component, type ComponentProps, splitProps } from "solid-js";
+import cn from 'cnfast';
+import { type Component, type ComponentProps, splitProps } from 'solid-js';
 
-type Props = ComponentProps<"button"> & {
+type Props = ComponentProps<'button'> & {
   tooltip?: string;
 };
 
 export const IconButton: Component<Props> = (props) => {
   const [local, buttonProps] = splitProps(props, [
-    "class",
-    "children",
-    "tooltip",
+    'class',
+    'children',
+    'tooltip',
   ]);
 
   return (

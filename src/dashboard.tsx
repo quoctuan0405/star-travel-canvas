@@ -1,4 +1,4 @@
-import { ArrowDownToLine, Mail, TvMinimalPlay, View } from 'lucide-solid';
+import { ArrowDownToLine, Mail, TvMinimalPlay, View } from "lucide-solid";
 import {
   createEffect,
   createSignal,
@@ -6,10 +6,10 @@ import {
   onCleanup,
   Show,
   type VoidComponent,
-} from 'solid-js';
-import { Card } from './components/card';
-import { MetricCard } from './components/metric-card';
-import Orb from './components/orb';
+} from "solid-js";
+import { Card } from "./components/card";
+import { MetricCard } from "./components/metric-card";
+import Orb from "./components/orb";
 
 type Props = {
   class?: string;
@@ -57,6 +57,11 @@ export const Dashboard: VoidComponent<Props> = (props) => {
   createEffect(function playVideoWhenShowVideo() {
     if (isShowVideo()) {
       player?.playVideo();
+
+      // Just on the safe side, try again after 500ms
+      setTimeout(() => {
+        player?.playVideo();
+      }, 500);
     }
   });
 
@@ -125,9 +130,9 @@ export const Dashboard: VoidComponent<Props> = (props) => {
                 ref={iframe}
                 src="https://www.youtube.com/embed/d_H9VuYD8IY?enablejsapi=1&amp;start=621"
                 classList={{
-                  'size-full duration-200 ease-in-out': true,
-                  'opacity-0 translate-y-3': !isShowVideo(),
-                  'opacity-100 translate-y-0': isShowVideo(),
+                  "size-full duration-200 ease-in-out": true,
+                  "opacity-0 translate-y-3": !isShowVideo(),
+                  "opacity-100 translate-y-0": isShowVideo(),
                 }}
                 title="AI Agentic Cringe Lord"
                 frameborder="0"
