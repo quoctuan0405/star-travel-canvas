@@ -1,3 +1,13 @@
+# [GitHub Signup Space Travel Recreation](https://star-travel-canvas.vercel.app/)
+
+Years ago, I came across GitHub's signup experience where the background "teleport" you through space as you click the signup button. Here's my attempt to recreate it.
+
+![Star travel](/public/star-travel.avif)
+
+You can play with it [here](https://star-travel-canvas.vercel.app/).
+
+Check out the source code at [star-canvas.tsx](/src/components/star-canvas.tsx)!
+
 # Rsbuild project
 
 ## Setup
